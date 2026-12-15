@@ -1,0 +1,25 @@
+<%- include("partials/header") %>
+
+<p class="eyebrow">Section 25 · Server-Side Rendering with EJS</p>
+<% if (generatedName) { %>
+  <h1><%= generatedName %></h1>
+<% } else { %>
+  <h1>Generate a Band or Project Name</h1>
+<% } %>
+
+<form action="/submit" method="POST">
+  <button type="submit">Generate Name</button>
+</form>
+
+<% if (history.length > 0) { %>
+  <section class="history">
+    <h2>Recent Ideas</h2>
+    <ul>
+      <% history.forEach((item) => { %>
+        <li><%= item %></li>
+      <% }) %>
+    </ul>
+  </section>
+<% } %>
+
+<%- include("partials/footer") %>
